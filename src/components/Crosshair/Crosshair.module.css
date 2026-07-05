@@ -1,0 +1,25 @@
+.field {
+  position: relative;
+}
+
+.lineV {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--plot);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: left var(--dur-fast) var(--ease-out);
+}
+
+.lineH {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--plot);
+  opacity: 0.3;
+  pointer-events: none;
+  transition: top var(--dur-fast) var(--ease-out);
+}

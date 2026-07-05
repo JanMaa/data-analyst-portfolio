@@ -1,0 +1,23 @@
+.plotField {
+  position: relative;
+  height: 12rem;
+  margin-top: var(--space-8);
+  border-block: var(--hairline);
+}
+
+.readout {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  margin: 0;
+  padding-inline: var(--space-1);
+  background: var(--paper);
+  color: var(--graphite);
+}
+
+@media (max-width: 640px) {
+  .plotField {
+    height: 9rem;
+  }
+}

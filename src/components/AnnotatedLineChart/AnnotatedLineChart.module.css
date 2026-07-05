@@ -1,0 +1,58 @@
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 30rem;
+  height: auto;
+  overflow: visible;
+}
+
+.gridline {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--graphite);
+}
+
+.line {
+  fill: none;
+  stroke: var(--plot);
+  stroke-width: 2;
+}
+
+.point {
+  fill: var(--paper);
+  stroke: var(--plot);
+  stroke-width: 2;
+}
+
+.pointSignal {
+  fill: var(--signal);
+  stroke: var(--signal);
+}
+
+@keyframes pulseRadius {
+  0%,
+  100% {
+    r: 5px;
+  }
+  50% {
+    r: 7px;
+  }
+}
+
+.chart:hover .pointSignal {
+  animation: pulseRadius 1.1s ease-in-out infinite;
+}
+
+.annotation {
+  fill: var(--signal-ink);
+  font-size: 12px;
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}

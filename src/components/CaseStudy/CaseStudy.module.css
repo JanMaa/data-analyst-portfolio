@@ -1,0 +1,40 @@
+.caseStudy {
+  padding-top: var(--space-12);
+}
+
+.caseStudy:not(:first-child) {
+  margin-top: var(--space-16);
+  border-top: var(--hairline);
+}
+
+.meta {
+  margin-top: var(--space-2);
+  color: var(--graphite);
+}
+
+.label {
+  display: block;
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+
+.chartWrap {
+  margin-top: var(--space-4);
+  max-width: 42rem;
+  overflow-x: auto;
+}
+
+.outcome {
+  margin-top: var(--space-1);
+}
+
+.chartNote {
+  margin-top: var(--space-2);
+  color: var(--graphite);
+  font-size: var(--step--1);
+}

@@ -1,0 +1,88 @@
+/* Design tokens — the single source of truth.
+   Everything visual reads from here. If you change the design direction in
+   docs/DESIGN-BRIEF.md, change these values (and the font <link> in index.html)
+   and the whole site follows. Do NOT hardcode hex values in components. */
+
+:root {
+  /* ---- Color (see DESIGN-BRIEF.md) ---- */
+  --paper: #f5f6f3;
+  --ink: #16191f;
+  --graphite: #5b6470;
+  --grid: #e3e6e1;
+  --plot: #22417f;
+  --signal: #e6a417;         /* graphical use only: dots, chart strokes, hover fills — 2.0:1 on --paper, fails text contrast */
+  --signal-ink: #96600d;     /* same accent, darkened for text use — 4.87:1 on --paper, passes AA */
+
+  /* ---- Type roles ---- */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* ---- Type scale (~1.25 modular). Fluid clamps for the big ones. ---- */
+  --step--1: clamp(0.8rem, 0.77rem + 0.15vw, 0.875rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.25rem, 1.18rem + 0.36vw, 1.4rem);
+  --step-2: clamp(1.56rem, 1.44rem + 0.6vw, 1.95rem);
+  --step-3: clamp(1.95rem, 1.75rem + 1vw, 2.7rem);
+  --step-4: clamp(2.44rem, 2.1rem + 1.7vw, 3.8rem);
+  --step-5: clamp(3.05rem, 2.4rem + 3.2vw, 5.6rem); /* hero display */
+
+  /* ---- Spacing scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ---- Layout ---- */
+  --measure: 62ch;            /* max reading width */
+  --page-max: 1200px;
+  --rail: 8rem;               /* left "axis" rail width on desktop */
+  --grid-size: 40px;          /* plotting-grid cell */
+  --nav-height: 4rem;         /* fixed navbar height; sections offset scroll by this */
+
+  /* ---- Radii (kept minimal on purpose) ---- */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 4px;
+
+  /* ---- Hairline ---- */
+  --hairline: 1px solid var(--grid);
+
+  /* ---- Motion tokens ---- */
+  --dur-fast: 180ms;
+  --dur-mid: 420ms;
+  --dur-slow: 900ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* expressive ease-out */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Spring-ish values to reuse with the `motion` library:
+     type:"spring", stiffness:120, damping:18  */
+}
+
+/* Dark theme (default). Explicit toggle via [data-theme], not prefers-color-scheme —
+   see src/components/ThemeToggle. Values re-picked for contrast, not just inverted:
+   see contrast notes on each line, all computed against --paper (#12151b). */
+:root[data-theme="dark"] {
+  --paper: #12151b;
+  --ink: #f5f6f3;      /* 16.85:1 */
+  --graphite: #8a93a3; /* 5.9:1 */
+  --grid: #262b36;     /* hairlines: non-text, kept subtle like light mode */
+  --plot: #6e9fe0;     /* 6.7:1, brightened so the light-mode blue stays legible */
+  --signal: #f0b23a;   /* 9.69:1 graphical AND text now, dark backgrounds flip the constraint */
+  --signal-ink: #f0b23a;
+}
+
+/* Reduced-motion users: neutralize durations at the token level as a safety net.
+   Components should ALSO branch their motion logic, but this catches CSS transitions. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-mid: 1ms;
+    --dur-slow: 1ms;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "//": "Optional but recommended: gives Claude Code a real browser so it can open the site, screenshot it, and self-critique. Remove this file if you don't want it. See README 'Recommended MCP'.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}

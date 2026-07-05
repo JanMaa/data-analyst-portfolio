@@ -1,0 +1,147 @@
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-6) var(--space-32);
+}
+
+.section {
+  padding-block: var(--space-12);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: var(--rail) 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+  margin-bottom: var(--space-8);
+}
+
+.tick {
+  color: var(--graphite);
+}
+
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-6);
+  margin-left: var(--rail);
+}
+
+.swatch {
+  display: block;
+}
+
+.swatchFill {
+  height: 4.5rem;
+  border-radius: var(--radius-1);
+  border: var(--hairline);
+}
+
+.swatchLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  color: var(--graphite);
+}
+
+.typeRows {
+  margin-left: var(--rail);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.typeRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-4);
+}
+
+.typeRow:last-child {
+  border-bottom: none;
+}
+
+.typeSample {
+  font-family: var(--font-display);
+  flex: 1;
+}
+
+.typeMeta {
+  color: var(--graphite);
+  white-space: nowrap;
+  min-width: 11ch;
+}
+
+.componentGrid {
+  margin-left: var(--rail);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.componentUnit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.motionRows {
+  margin-left: var(--rail);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.motionRow {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.motionBar {
+  height: 0.5rem;
+  background: var(--grid);
+  border-radius: var(--radius-1);
+  overflow: hidden;
+}
+
+.motionBarFill {
+  height: 100%;
+  width: 0%;
+  background: var(--plot);
+}
+
+/* ---- Below ~640px the fixed rail eats too much of the viewport; collapse it
+   so content reclaims the width instead of wrapping into a narrow column. ---- */
+@media (max-width: 640px) {
+  .sectionHead {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+  }
+
+  .swatchGrid,
+  .typeRows,
+  .componentGrid,
+  .motionRows {
+    margin-left: var(--space-4);
+  }
+
+  .typeRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+
+  .typeMeta {
+    min-width: 0;
+  }
+
+  .motionRow {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (e) {}
+        document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
+      })();
+    </script>
+    <title>Janric Malate | Data Analyst</title>
+    <meta
+      name="description"
+      content="Data analyst and BI specialist. Case studies in enterprise reporting migration, customer segmentation, and fraud detection."
+    />
+
+    <!-- Type system from docs/DESIGN-BRIEF.md. Fonts are self-hosted via @fontsource,
+         imported in src/styles/fonts.css, to avoid a render-blocking Google Fonts request. -->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

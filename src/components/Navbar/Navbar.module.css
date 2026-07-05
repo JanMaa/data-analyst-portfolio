@@ -1,0 +1,124 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  height: var(--nav-height);
+  background: var(--paper);
+  border-bottom: var(--hairline);
+}
+
+.inner {
+  max-width: var(--page-max);
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+a.mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--ink);
+  background-image: none;
+  padding-bottom: 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+a.navLink {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--graphite);
+  background-image: none;
+  padding-bottom: 0;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+a.navLink:hover,
+a.navLink:focus-visible {
+  color: var(--plot);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.menuButton {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.menuBar {
+  height: 1px;
+  background: var(--ink);
+}
+
+.mobilePanel {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  z-index: 39;
+  background: var(--paper);
+  border-bottom: var(--hairline);
+  overflow: hidden;
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  list-style: none;
+  margin: 0;
+}
+
+.mobileLinks li {
+  border-top: var(--hairline);
+}
+.mobileLinks li:first-child {
+  border-top: none;
+}
+
+.mobilePanel .mobileLinks a {
+  display: block;
+  padding: var(--space-3) 0;
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  color: var(--ink);
+  background-image: none;
+}
+
+@media (max-width: 768px) {
+  .links {
+    display: none;
+  }
+  .menuButton {
+    display: flex;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobilePanel {
+    display: none;
+  }
+}
